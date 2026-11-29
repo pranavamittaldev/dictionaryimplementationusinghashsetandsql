@@ -1,0 +1,3 @@
+debug: To find and fix errors in a program
+encapsulation: Wrapping data and methods together in one class
+polymorphism: The ability of a method to take many forms
