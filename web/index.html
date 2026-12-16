@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lexicon · Dictionary on HashMap, Trie and MySQL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">Lx</span>
+      <div>
+        <h1>Lexicon</h1>
+        <p>A dictionary built on <b class="c-hash">HashMap</b>, <b class="c-trie">Trie</b> and <b class="c-sql">MySQL</b></p>
+      </div>
+    </div>
+    <div class="status">
+      <span class="chip" id="count-chip"><span class="num" id="word-count">–</span> words</span>
+      <span class="chip" id="db-chip"><span class="dot"></span><span id="db-label">Connecting…</span></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- the same 8 options as the console menu -->
+    <nav class="menu" id="menu" aria-label="Dictionary operations">
+      <p class="menu-title">Menu</p>
+      <button data-op="insert"><span class="n">1</span><span class="label">Insert a word</span><span class="tags"><i class="t-hash"></i><i class="t-trie"></i><i class="t-sql"></i></span></button>
+      <button data-op="exists"><span class="n">2</span><span class="label">Check if a word exists</span><span class="tags"><i class="t-hash"></i></span></button>
+      <button data-op="define"><span class="n">3</span><span class="label">Get definition</span><span class="tags"><i class="t-hash"></i></span></button>
+      <button data-op="prefix"><span class="n">4</span><span class="label">Words with a prefix</span><span class="tags"><i class="t-trie"></i></span></button>
+      <button data-op="all"><span class="n">5</span><span class="label">All words A–Z</span><span class="tags"><i class="t-trie"></i><i class="t-hash"></i></span></button>
+      <button data-op="remove"><span class="n">6</span><span class="label">Remove a word</span><span class="tags"><i class="t-hash"></i><i class="t-trie"></i><i class="t-sql"></i></span></button>
+      <button data-op="import"><span class="n">7</span><span class="label">Import from a file</span><span class="tags"><i class="t-trie"></i><i class="t-sql"></i></span></button>
+      <button data-op="export"><span class="n">8</span><span class="label">Export to a file</span><span class="tags"><i class="t-trie"></i></span></button>
+
+      <div class="legend">
+        <p><i class="t-hash"></i> HashMap <small>O(1) lookup</small></p>
+        <p><i class="t-trie"></i> Trie <small>prefixes, A–Z</small></p>
+        <p><i class="t-sql"></i> MySQL <small>kept on disk</small></p>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <section class="panel" id="panel"></section>
+    </main>
+
+    <aside class="inspector">
+      <section class="card">
+        <header class="card-head">
+          <h2>Under the hood</h2>
+          <span class="muted small" id="trace-op">Pick an option</span>
+        </header>
+        <ol class="trace" id="trace">
+          <li class="empty">Each step the Java code runs will show up here.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <header class="card-head">
+          <h2>Trie</h2>
+          <span class="muted small" id="trie-caption">root</span>
+        </header>
+        <div class="trie-wrap" id="trie"></div>
+        <p class="trie-key"><span class="k-end"></span> end of a word (<code>isEnd</code>) <span class="k-path"></span> path walked</p>
+      </section>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2,6 +2,9 @@ import java.sql.*;
 
 public class database {
 
+    // false when MySQL could not be reached: the web app then keeps words in memory only
+    static boolean online = true;
+
     static Connection connect() throws SQLException {
         return DriverManager.getConnection(
             "jdbc:mysql://localhost:3306/dictionary",
@@ -11,6 +14,8 @@ public class database {
     }
 
     static void saveInDB(String word, String def) throws SQLException {
+
+        if(!online) {return;}
 
         String sql = "insert into storage values(?,?);";
 
@@ -25,6 +30,8 @@ public class database {
     }
 
     static void deleteFromDB(String word) throws SQLException {
+
+        if(!online) {return;}
 
         String sql = "delete from storage where word = ?;";
 

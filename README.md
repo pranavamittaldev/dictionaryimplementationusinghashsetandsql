@@ -30,12 +30,41 @@ and a **Trie** (prefix suggestions and A-Z order), and saved permanently in a **
 
 Words may contain only the letters a-z. Input is changed to lowercase, so `Apple` is stored as `apple`.
 
+## Web front end
+
+![Lexicon web front end](docs/screenshot.png)
+
+The same 8 menu options are also available in the browser. `WebServer.java` uses Java's built-in
+HTTP server (no extra libraries) and calls the same `Trie_map`, `database` and `FileManager` code.
+
+- **Option 1-8 in a side menu** (you can also press the keys 1-8), with live suggestions from the Trie as you type.
+- **Under the hood** card: after each action it shows the steps the Java code ran
+  (`map.containsKey`, the Trie walk `a[0] → p[15]`, the SQL `PreparedStatement`, ...),
+  colour coded: amber = HashMap, green = Trie, blue = MySQL.
+- **Trie view**: draws the real `TrieNode` structure from the server and highlights the path for
+  the current word or prefix. Click a node to open that word or prefix.
+- **Import / export**: drop or paste a `word: definition` file and preview which lines will be added
+  or skipped; export downloads `dictionary-export.txt`.
+
+Run it with `run-web.cmd` (Windows), or:
+
+```
+javac -encoding UTF-8 -d out src/*.java
+java -cp "out:lib/mysql-connector-j-8.4.0.jar" WebServer
+```
+
+then open <http://localhost:8080>. If MySQL is not running, the web app still starts in
+**in-memory mode** with the starter words (shown in the top bar) and changes are not saved.
+
 ## Files
 
 ```
 src/Trie_map.java     Trie + HashMap + the menu (main)
 src/database.java     MySQL: load, save and delete words (JDBC)
 src/FileManager.java  import / export text files
+src/WebServer.java    web version: JSON API + serves the web/ folder
+web/                  the web front end (index.html, styles.css, app.js)
+run-web.cmd           compile and start the web version on Windows
 setup.sql             creates the database, table, user and starter words
 sample-import.txt     example file for menu option 7
 lib/                  MySQL Connector/J driver (JDBC)
