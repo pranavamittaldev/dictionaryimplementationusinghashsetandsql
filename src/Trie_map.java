@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 //random comment
 //h
+//hiii
 class TrieNode {
     TrieNode[] childs = new TrieNode[26];
     boolean isEnd;
