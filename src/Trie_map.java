@@ -9,6 +9,7 @@ import java.util.Scanner;
 //random comment
 //h
 //hiii
+//test commit
 class TrieNode {
     TrieNode[] childs = new TrieNode[26];
     boolean isEnd;
