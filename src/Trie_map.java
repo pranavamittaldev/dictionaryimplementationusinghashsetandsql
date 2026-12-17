@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 //random comment
-//hi
+//h
 class TrieNode {
     TrieNode[] childs = new TrieNode[26];
     boolean isEnd;
